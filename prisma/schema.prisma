@@ -1,0 +1,225 @@
+// Windmar Command Puerto Rico — Prisma Schema
+// Run: npx prisma generate && npx prisma db push
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Teams ────────────────────────────────────────────────────────────────────
+
+model Team {
+  id        String   @id @default(cuid())
+  name      String
+  region    String   @default("PR")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  members User[]
+
+  @@map("teams")
+}
+
+// ─── Users ────────────────────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  zohoId    String   @unique @map("zoho_id")
+  email     String   @unique
+  name      String
+  phone     String?
+  avatarUrl String?  @map("avatar_url")
+  role      String   @default("consultant")
+  teamId    String?  @map("team_id")
+  managerId String?  @map("manager_id")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  team     Team?  @relation(fields: [teamId], references: [id])
+  manager  User?  @relation("UserManager", fields: [managerId], references: [id])
+  reports  User[] @relation("UserManager")
+
+  consultantDeals Deal[]       @relation("ConsultantDeals")
+  assistDeals     Deal[]       @relation("AssistDeals")
+  consultantLeads Lead[]       @relation("ConsultantLeads")
+  assistLeads     Lead[]       @relation("AssistLeads")
+  commissions     Commission[]
+  roofClaims      RoofClaim[]
+  roofQuotes      RoofQuote[]
+
+  @@index([role])
+  @@index([teamId])
+  @@index([isActive])
+  @@map("users")
+}
+
+// ─── Leads ────────────────────────────────────────────────────────────────────
+
+model Lead {
+  id              String    @id @default(cuid())
+  zohoId          String    @unique @map("zoho_id")
+  dealCode        String    @unique @map("deal_code")
+  customerName    String    @map("customer_name")
+  address         String
+  city            String?
+  municipio       String?
+  zipCode         String?   @map("zip_code")
+  phone           String?
+  email           String?
+  status          String    @default("new")
+  source          String?
+  consultantId    String?   @map("consultant_id")
+  salesAssistId   String?   @map("sales_assist_id")
+  appointmentDate DateTime? @map("appointment_date")
+  notes           String?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  consultant  User? @relation("ConsultantLeads", fields: [consultantId], references: [id])
+  salesAssist User? @relation("AssistLeads", fields: [salesAssistId], references: [id])
+  deal        Deal?
+
+  @@index([status])
+  @@index([consultantId])
+  @@index([createdAt(sort: Desc)])
+  @@index([source])
+  @@map("leads")
+}
+
+// ─── Deals ────────────────────────────────────────────────────────────────────
+
+model Deal {
+  id             String    @id @default(cuid())
+  zohoId         String    @unique @map("zoho_id")
+  dealCode       String    @unique @map("deal_code")
+  leadId         String?   @unique @map("lead_id")
+  consultantId   String?   @map("consultant_id")
+  salesAssistId  String?   @map("sales_assist_id")
+  customerName   String    @map("customer_name")
+  address        String
+  municipio      String?
+  stage          String    @default("signed")
+  systemSizeKw   Decimal?  @map("system_size_kw") @db.Decimal(8, 2)
+  batteryCount   Int?      @default(0) @map("battery_count")
+  epcValue       Decimal?  @map("epc_value") @db.Decimal(12, 2)
+  closedDate     DateTime? @map("closed_date")
+  installDate    DateTime? @map("install_date")
+  permitNumber   String?   @map("permit_number")
+  permitStatus   String?   @map("permit_status")
+  utility        String    @default("LUMA")
+  financingType  String?   @map("financing_type")
+  source         String?
+  stageChangedAt DateTime? @map("stage_changed_at")
+  isCancelled    Boolean   @default(false) @map("is_cancelled")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  lead        Lead?        @relation(fields: [leadId], references: [id])
+  consultant  User?        @relation("ConsultantDeals", fields: [consultantId], references: [id])
+  salesAssist User?        @relation("AssistDeals", fields: [salesAssistId], references: [id])
+  commissions Commission[]
+  roofClaims  RoofClaim[]
+
+  @@index([stage])
+  @@index([consultantId])
+  @@index([closedDate(sort: Desc)])
+  @@index([stageChangedAt])
+  @@index([isCancelled])
+  @@map("deals")
+}
+
+// ─── Commissions ──────────────────────────────────────────────────────────────
+
+model Commission {
+  id               String    @id @default(cuid())
+  zohoId           String?   @unique @map("zoho_id")
+  dealId           String    @map("deal_id")
+  userId           String    @map("user_id")
+  type             String    @default("solar")
+  lineLevel        String    @default("direct") @map("line_level")
+  amount           Decimal   @db.Decimal(12, 2)
+  status           String    @default("estimated")
+  paidAmount       Decimal?  @default(0) @map("paid_amount") @db.Decimal(12, 2)
+  chargebackAmount Decimal?  @default(0) @map("chargeback_amount") @db.Decimal(12, 2)
+  paymentDate      DateTime? @map("payment_date")
+  approvedAt       DateTime? @map("approved_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  deal Deal @relation(fields: [dealId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@index([dealId])
+  @@index([paymentDate])
+  @@map("commissions")
+}
+
+// ─── Roof Claims ──────────────────────────────────────────────────────────────
+
+model RoofClaim {
+  id               String   @id @default(cuid())
+  zohoId           String?  @unique @map("zoho_id")
+  dealId           String?  @map("deal_id")
+  consultantId     String?  @map("consultant_id")
+  customerName     String   @map("customer_name")
+  address          String
+  claimType        String?  @map("claim_type")
+  insuranceCompany String?  @map("insurance_company")
+  claimNumber      String?  @map("claim_number")
+  status           String   @default("open")
+  amount           Decimal? @db.Decimal(12, 2)
+  notes            String?
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  deal       Deal? @relation(fields: [dealId], references: [id])
+  consultant User? @relation(fields: [consultantId], references: [id])
+
+  @@map("roof_claims")
+}
+
+// ─── Roof Quotes ──────────────────────────────────────────────────────────────
+
+model RoofQuote {
+  id             String   @id @default(cuid())
+  customerName   String   @map("customer_name")
+  address        String
+  roofType       String?  @map("roof_type")
+  squareFootage  Decimal? @map("square_footage") @db.Decimal(10, 2)
+  estimatedCost  Decimal? @map("estimated_cost") @db.Decimal(12, 2)
+  consultantId   String?  @map("consultant_id")
+  status         String   @default("draft")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  consultant User? @relation(fields: [consultantId], references: [id])
+
+  @@map("roof_quotes")
+}
+
+// ─── Sync Log ─────────────────────────────────────────────────────────────────
+
+model SyncLog {
+  id           String    @id @default(cuid())
+  source       String    @default("zoho")
+  entityType   String    @map("entity_type")
+  zohoId       String?   @map("zoho_id")
+  action       String    @default("update")
+  payload      Json?
+  status       String    @default("pending")
+  errorMessage String?   @map("error_message")
+  processedAt  DateTime? @map("processed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@index([status])
+  @@index([entityType])
+  @@index([createdAt(sort: Desc)])
+  @@map("sync_log")
+}

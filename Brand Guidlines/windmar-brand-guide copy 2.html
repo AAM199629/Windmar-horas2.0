@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Windmar Home — Brand Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1654;
+      --blue:    #1565C0;
+      --sky:     #2196F3;
+      --orange:  #E88B0C;
+      --gold:    #F5A623;
+      --white:   #FFFFFF;
+      --light:   #F4F6FB;
+      --gray:    #5A6070;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--light);
+      color: var(--navy);
+      width: 1100px;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--navy);
+      padding: 36px 48px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      right: -40px; top: 0; bottom: 0;
+      width: 220px;
+      background: var(--blue);
+      transform: skewX(-10deg);
+      z-index: 0;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      right: 80px; top: 0; bottom: 0;
+      width: 120px;
+      background: var(--orange);
+      transform: skewX(-10deg);
+      z-index: 1;
+    }
+    .header-left { z-index: 2; }
+    .header-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .header-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+    .header-title span { color: var(--gold); }
+    .header-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+    .header-right { z-index: 3; text-align: right; }
+    .version-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .date-text {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3px;
+      background: #dde2ee;
+      border-top: 3px solid #dde2ee;
+    }
+    .grid-wide { grid-column: span 2; }
+    .grid-full { grid-column: span 3; }
+
+    .section {
+      background: var(--white);
+      padding: 24px 28px;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #dde2ee;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    /* ── COLORS ── */
+    .color-row {
+      display: flex;
+      gap: 10px;
+    }
+    .color-chip {
+      flex: 1;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,.1);
+    }
+    .chip-swatch {
+      height: 52px;
+    }
+    .chip-info {
+      padding: 7px 8px;
+      background: var(--white);
+      border: 1px solid #eee;
+      border-top: none;
+    }
+    .chip-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--navy);
+    }
+    .chip-hex {
+      font-size: 10px;
+      color: var(--gray);
+      font-family: monospace;
+      margin-top: 1px;
+    }
+    .chip-role {
+      font-size: 9px;
+      color: var(--gray);
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .type-row { margin-bottom: 12px; border-bottom: 1px solid #f0f2f8; padding-bottom: 12px; }
+    .type-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .type-specimen {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .type-specimen-cond {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--blue);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .type-specimen-body {
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .type-meta {
+      font-size: 10px;
+      color: var(--gray);
+      margin-top: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* ── LAYOUTS ── */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .layout-card {
+      border: 1.5px solid #dde2ee;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .layout-preview {
+      height: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Layout 1: Diagonal Split */
+    .lp1 { background: var(--white); }
+    .lp1::before {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 55%;
+      background: var(--navy);
+      clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .lp1::after {
+      content: 'NOMBRE';
+      position: absolute;
+      bottom: 6px; left: 6px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      color: var(--navy);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    /* Layout 2: White + Sidebar */
+    .lp2 { background: var(--white); }
+    .lp2::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 16%;
+      background: var(--navy);
+    }
+    /* Layout 3: Dark Full */
+    .lp3 { background: var(--navy); }
+    .lp3::before {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 45%;
+      background: var(--blue);
+      clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .layout-label-bar {
+      padding: 7px 10px;
+      background: var(--light);
+      border-top: 1.5px solid #dde2ee;
+    }
+    .layout-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--navy);
+    }
+    .layout-desc {
+      font-size: 9px;
+      color: var(--gray);
+      margin-top: 1px;
+    }
+
+    /* ── ELEMENTS ── */
+    .elements-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .element-item { }
+    .element-demo { margin-bottom: 6px; }
+    .el-arrows {
+      display: flex;
+      gap: 3px;
+    }
+    .el-arrow {
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 9px 0 9px 11px;
+    }
+    .el-arrow.gold { border-color: transparent transparent transparent var(--gold); }
+    .el-arrow.blue { border-color: transparent transparent transparent var(--blue); }
+    .el-bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .el-bar {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--white);
+      padding: 4px 10px;
+      letter-spacing: 1px;
+    }
+    .el-vertical-name {
+      display: inline-block;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--white);
+      background: var(--navy);
+      padding: 8px 6px;
+    }
+    .el-stat {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .el-stat-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      color: var(--navy);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .el-cta {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 14px;
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+    .el-cta span { color: var(--gold); }
+    .element-label {
+      font-size: 10px;
+      color: var(--gray);
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── VOICE ── */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .voice-card {
+      border-left: 3px solid var(--blue);
+      padding: 10px 12px;
+      background: var(--light);
+    }
+    .voice-card.accent { border-color: var(--orange); }
+    .voice-card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .voice-list {
+      list-style: none;
+      font-size: 11.5px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    .voice-list li::before { content: "→ "; color: var(--blue); font-weight: 700; }
+
+    /* ── DO/DONT ── */
+    .dodont-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .do-card, .dont-card {
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .do-card { background: #E8F5E9; border-left: 3px solid #43A047; }
+    .dont-card { background: #FFEBEE; border-left: 3px solid #E53935; }
+    .dd-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .do-card .dd-title { color: #2E7D32; }
+    .dont-card .dd-title { color: #C62828; }
+    .dd-list {
+      list-style: none;
+      font-size: 11px;
+      line-height: 1.8;
+      color: #333;
+    }
+    .do-card .dd-list li::before { content: "✓ "; color: #43A047; font-weight: 700; }
+    .dont-card .dd-list li::before { content: "✗ "; color: #E53935; font-weight: 700; }
+
+    /* ── MESSAGING ── */
+    .msg-tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 10px;
+      letter-spacing: 1px;
+      margin: 3px 3px 3px 0;
+    }
+    .msg-tag.orange { background: var(--orange); }
+    .msg-tag.blue { background: var(--blue); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1px;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+    .footer-brand span { color: var(--gold); }
+
+    /* print */
+    @media print {
+      body { width: 100%; }
+      .grid { gap: 1px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-label">Windmar Home — Sales & Recruitment</div>
+    <div class="header-title">BRAND <span>GUIDE</span></div>
+    <div class="header-sub">Diseño Consistente · Impacto Real · Resultados</div>
+  </div>
+  <div class="header-right">
+    <div class="version-badge">V 1.0 — 2026</div>
+    <div class="date-text">Uso interno · Equipo de diseño</div>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+  <!-- COLORES -->
+  <div class="section grid-wide">
+    <div class="section-label">01 — Paleta de Colores</div>
+    <div class="section-title">COLORES PRIMARIOS & ACENTOS</div>
+    <div class="color-row">
+      <div class="color-chip">
+        <div class="chip-swatch" style="background:#0D1654;"></div>
+        <div class="chip-info">
+          <div class="chip-name">Navy Deep</div>
+          <div class="chip-hex">#0D1654</div>
+          <div class="chip-role">Fondo principal · Autoridad</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="chip-swatch" style="background:#1565C0;"></div>
+        <div class="chip-info">
+          <div class="chip-name">Brand Blue</div>
+          <div class="chip-hex">#1565C0</div>
+          <div class="chip-role">Bloques de acción · Barras</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="chip-swatch" style="background:#2196F3;"></div>
+        <div class="chip-info">
+          <div class="chip-name">Sky Blue</div>
+          <div class="chip-hex">#2196F3</div>
+          <div class="chip-role">Stats · Highlights</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="chip-swatch" style="background:#E88B0C;"></div>
+        <div class="chip-info">
+          <div class="chip-name">Power Orange</div>
+          <div class="chip-hex">#E88B0C</div>
+          <div class="chip-role">Acento principal · Flechas · CTA</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="chip-swatch" style="background:#F5A623;"></div>
+        <div class="chip-info">
+          <div class="chip-name">Gold</div>
+          <div class="chip-hex">#F5A623</div>
+          <div class="chip-role">Detalles · Flechas secundarias</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="chip-swatch" style="background:#FFFFFF; border: 1px solid #eee;"></div>
+        <div class="chip-info">
+          <div class="chip-name">White</div>
+          <div class="chip-hex">#FFFFFF</div>
+          <div class="chip-role">Texto sobre oscuro · Espacio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPOGRAFÍA -->
+  <div class="section">
+    <div class="section-label">02 — Tipografía</div>
+    <div class="section-title">SISTEMA DE FUENTES</div>
+    <div class="type-row">
+      <div class="type-specimen">BEBAS NEUE</div>
+      <div class="type-meta">HERO · NOMBRES · PROGRAMAS · GRANDES CIFRAS</div>
+    </div>
+    <div class="type-row">
+      <div class="type-specimen-cond">BARLOW CONDENSED 800</div>
+      <div class="type-meta">SUBHEADLINES · BARRAS · CTAs · ETIQUETAS</div>
+    </div>
+    <div class="type-row">
+      <div class="type-specimen-body">Barlow Regular / 600 — Cuerpo de texto, descripciones, frases de apoyo. Claro y legible.</div>
+      <div class="type-meta">BODY TEXT · FRASES CORTAS DE APOYO</div>
+    </div>
+  </div>
+
+  <!-- LAYOUTS -->
+  <div class="section grid-full">
+    <div class="section-label">03 — Estructuras de Layout</div>
+    <div class="section-title">TRES PLANTILLAS BASE</div>
+    <div class="layout-grid">
+      <div class="layout-card">
+        <div class="layout-preview lp1"></div>
+        <div class="layout-label-bar">
+          <div class="layout-name">Layout A — Diagonal Split</div>
+          <div class="layout-desc">Fondo claro izq. / Navy derecha con corte diagonal. Nombre vertical en borde izq. Foto central. Stats en área clara. Ideal: reconocimiento de logros.</div>
+        </div>
+      </div>
+      <div class="layout-card">
+        <div class="layout-preview lp2"></div>
+        <div class="layout-label-bar">
+          <div class="layout-name">Layout B — White + Sidebar</div>
+          <div class="layout-desc">Fondo blanco / limpio. Sidebar navy vertical izquierdo con nombre rotado. Logo top-center. Barras de acción al centro. Foto derecha. Ideal: reclutamiento.</div>
+        </div>
+      </div>
+      <div class="layout-card">
+        <div class="layout-preview lp3"></div>
+        <div class="layout-label-bar">
+          <div class="layout-name">Layout C — Dark Full</div>
+          <div class="layout-desc">Fondo navy full / bloque azul diagonal derecha. Texto blanco dominante. Foto prominente. Nombre vertical en borde. Ideal: anuncios de programa / impacto fuerte.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELEMENTOS GRÁFICOS -->
+  <div class="section grid-wide">
+    <div class="section-label">04 — Elementos Gráficos</div>
+    <div class="section-title">COMPONENTES RECURRENTES</div>
+    <div class="elements-grid">
+      <div class="element-item">
+        <div class="element-demo">
+          <div class="el-arrows">
+            <div class="el-arrow gold"></div>
+            <div class="el-arrow gold"></div>
+            <div class="el-arrow blue"></div>
+          </div>
+        </div>
+        <div class="element-label">Flechas chevron — dirección / momentum</div>
+      </div>
+      <div class="element-item">
+        <div class="element-demo">
+          <div class="el-bar-row">
+            <div class="el-bar" style="background:var(--blue);">GENERAR +</div>
+            <div class="el-bar" style="background:var(--orange);">CRECER +</div>
+            <div class="el-bar" style="background:var(--blue);">LOGRAR +</div>
+          </div>
+        </div>
+        <div class="element-label">Barras de acción — listas con impacto</div>
+      </div>
+      <div class="element-item">
+        <div class="element-demo">
+          <div class="el-vertical-name">APELLIDO</div>
+        </div>
+        <div class="element-label">Nombre vertical — identidad del asesor</div>
+      </div>
+      <div class="element-item">
+        <div class="element-demo">
+          <div class="el-stat">600</div>
+          <div class="el-stat-sub">Hogares Energizados</div>
+        </div>
+        <div class="element-label">Stat hero — credencial de logro</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOZ -->
+  <div class="section">
+    <div class="section-label">05 — Voz de Marca</div>
+    <div class="section-title">TONO & MENSAJES</div>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-card-title">Tono General</div>
+        <ul class="voice-list">
+          <li>Directo y motivador</li>
+          <li>Aspiracional pero real</li>
+          <li>Colectivo (equipo, futuro)</li>
+          <li>Imperativo de acción</li>
+        </ul>
+      </div>
+      <div class="voice-card accent">
+        <div class="voice-card-title">Frases Ancla</div>
+        <ul class="voice-list">
+          <li>No trabajes por comisión</li>
+          <li>Tu talento vale más</li>
+          <li>Sé Parte / Únete</li>
+          <li>Resultados comprobados</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top: 12px;">
+      <div class="element-label" style="margin-bottom:6px;">Tags de mensaje permitidos:</div>
+      <span class="msg-tag">¡ÚNETE!</span>
+      <span class="msg-tag orange">RESULTADOS</span>
+      <span class="msg-tag blue">SÉ PARTE</span>
+      <span class="msg-tag">TU FUTURO</span>
+      <span class="msg-tag orange">LOGRAR +</span>
+      <span class="msg-tag blue">TRABAJA CON NOSOTROS</span>
+    </div>
+  </div>
+
+  <!-- DO / DON'T -->
+  <div class="section grid-full">
+    <div class="section-label">06 — Reglas de Diseño</div>
+    <div class="section-title">DO'S & DON'TS</div>
+    <div class="dodont-grid">
+      <div class="do-card">
+        <div class="dd-title">✓ Siempre Hacer</div>
+        <ul class="dd-list">
+          <li>Incluir el logo Windmar Home arriba (centro o izquierda)</li>
+          <li>Mostrar la foto del asesor de manera prominente</li>
+          <li>Usar nombre del asesor en tipografía hero (Bebas Neue)</li>
+          <li>Mostrar nombre vertical en el borde lateral</li>
+          <li>Incluir un CTA claro al final (¡Únete!, ¡Trabaja con nosotros!)</li>
+          <li>Usar corte diagonal para separar bloques de color</li>
+          <li>Mantener contraste alto: blanco sobre navy / navy sobre blanco</li>
+          <li>Uniforme Windmar visible en la foto</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <div class="dd-title">✗ Nunca Hacer</div>
+        <ul class="dd-list">
+          <li>Usar colores fuera de la paleta definida</li>
+          <li>Mezclar más de 2 layouts en una pieza</li>
+          <li>Usar tipografía script, serif o display ajena a la marca</li>
+          <li>Fotos sin fondo limpio o sin uniforme Windmar</li>
+          <li>Texto en cuerpo mayor a 3 oraciones seguidas</li>
+          <li>Diseño sin jerarquía visual (todo igual de grande)</li>
+          <li>Omitir el nombre del asesor como elemento visual</li>
+          <li>Usar gradientes fuera de los colores de la paleta</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-text">WINDMAR HOME · BRAND GUIDE v1.0 · 2026 · USO INTERNO</div>
+  <div class="footer-brand">WINDMAR <span>HOME</span></div>
+  <div class="footer-text">Diseño: Equipo de Ventas & Marketing</div>
+</div>
+
+</body>
+</html>

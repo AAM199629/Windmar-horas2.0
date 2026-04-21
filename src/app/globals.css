@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui CSS variables — Windmar brand */
+    --background: 220 33% 97%;          /* #F4F6FB — windmar light */
+    --foreground: 232 73% 18%;          /* #0D1654 — windmar navy */
+    --card: 0 0% 100%;
+    --card-foreground: 232 73% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 73% 18%;
+    --primary: 36 90% 48%;              /* #E88B0C — windmar orange */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 33% 94%;
+    --secondary-foreground: 232 73% 18%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 10% 46%;    /* #5A6070 — windmar gray */
+    --accent: 36 90% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 36 90% 48%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 232 73% 10%;
+    --foreground: 0 0% 100%;
+    --card: 232 73% 13%;
+    --card-foreground: 0 0% 100%;
+    --popover: 232 73% 13%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 36 90% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 232 60% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 232 60% 20%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 232 60% 20%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 232 60% 22%;
+    --input: 232 60% 22%;
+    --ring: 36 90% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Scrollbar styling */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c5cde8 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #c5cde8;
+    border-radius: 3px;
+  }
+}
