@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* ── Windmar Design Tokens ─────────────────────────────────────── */
+:root {
+  /* Brand */
+  --windmar-navy:       #0D1654;
+  --windmar-navy-dark:  #090e3a;
+  --windmar-navy-light: #1a2a7a;
+  --windmar-blue:       #1565C0;
+  --windmar-sky:        #2196F3;
+  --windmar-orange:     #e88b0c;
+  --windmar-gold:       #f5a623;
+  --windmar-light:      #f4f6fb;
+  --windmar-gray:       #5a6070;
+
+  /* Semantic */
+  --success:       #22c55e;
+  --success-light: #dcfce7;
+  --success-dark:  #15803d;
+  --warning:       #f59e0b;
+  --warning-light: #fef3c7;
+  --warning-dark:  #b45309;
+  --danger:        #ef4444;
+  --danger-light:  #fee2e2;
+  --danger-dark:   #b91c1c;
+  --info:          #3b82f6;
+  --info-light:    #dbeafe;
+  --info-dark:     #1d4ed8;
+
+  /* Surfaces */
+  --background:    #f4f6fb;
+  --foreground:    #1a2030;
+  --card-bg:       #ffffff;
+  --border:        #e5e8ef;
+
+  /* Shadows */
+  --shadow-card:    0 1px 3px rgba(13,22,84,.08), 0 1px 2px rgba(13,22,84,.06);
+  --shadow-modal:   0 20px 60px rgba(13,22,84,.20), 0 8px 24px rgba(13,22,84,.12);
+  --shadow-dropdown: 0 4px 16px rgba(13,22,84,.12), 0 2px 6px rgba(13,22,84,.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Windmar palette */
+  --color-windmar-navy:        var(--windmar-navy);
+  --color-windmar-navy-dark:   var(--windmar-navy-dark);
+  --color-windmar-navy-light:  var(--windmar-navy-light);
+  --color-windmar-blue:        var(--windmar-blue);
+  --color-windmar-sky:         var(--windmar-sky);
+  --color-windmar-orange:      var(--windmar-orange);
+  --color-windmar-gold:        var(--windmar-gold);
+  --color-windmar-light:       var(--windmar-light);
+  --color-windmar-gray:        var(--windmar-gray);
+
+  /* Semantic */
+  --color-success:       var(--success);
+  --color-success-light: var(--success-light);
+  --color-success-dark:  var(--success-dark);
+  --color-warning:       var(--warning);
+  --color-warning-light: var(--warning-light);
+  --color-warning-dark:  var(--warning-dark);
+  --color-danger:        var(--danger);
+  --color-danger-light:  var(--danger-light);
+  --color-danger-dark:   var(--danger-dark);
+  --color-info:          var(--info);
+  --color-info-light:    var(--info-light);
+  --color-info-dark:     var(--info-dark);
+
+  /* Animations */
+  --animate-fade-in:    fade-in 0.2s ease-out;
+  --animate-slide-up:   slide-up 0.25s ease-out;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: .4; }
+  50%       { opacity: 1;  }
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: .45; }
+  50%       { opacity: .9;  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Tabular numbers utility */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skeleton animation */
+.skeleton {
+  background: #e5e7eb;
+  border-radius: 0.375rem;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a2a7a transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #1a2a7a;
+  border-radius: 3px;
+}
+
+/* Card shadow utility */
+.card-shadow {
+  box-shadow: var(--shadow-card);
+}
+.modal-shadow {
+  box-shadow: var(--shadow-modal);
+}
+.dropdown-shadow {
+  box-shadow: var(--shadow-dropdown);
+}
+
+/* Focus ring */
+.focus-ring {
+  outline: 2px solid var(--windmar-orange);
+  outline-offset: 2px;
+}
+
+/* Sidebar nav active pill */
+.nav-active {
+  background: rgba(232, 139, 12, 0.15);
+  color: var(--windmar-orange);
+  border-left: 2px solid var(--windmar-orange);
+}
+
+/* Progress bar base */
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e8ef;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
