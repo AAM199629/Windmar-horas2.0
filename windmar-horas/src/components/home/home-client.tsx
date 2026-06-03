@@ -48,6 +48,7 @@ export function HomeClient() {
   const [health, setHealth] = useState<HealthData>({})
   const [loading, setLoading] = useState(true)
   const [weekKey, setWeekKey] = useState('')
+  const [weekKeyDetected, setWeekKeyDetected] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [uploadMsg, setUploadMsg] = useState<string | null>(null)
   const [dragOver, setDragOver] = useState(false)
@@ -59,6 +60,40 @@ export function HomeClient() {
       .then((d) => { setHealth(d); setLoading(false) })
       .catch(() => setLoading(false))
   }, [])
+
+  function extractWeekKeyFromCSV(csvText: string): string | null {
+    const lines = csvText.split('\n').filter(l => l.trim())
+    if (lines.length < 2) return null
+    const dates: Date[] = []
+    for (const line of lines.slice(1)) {
+      const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim())
+      const dateStr = cols[7]
+      if (!dateStr) continue
+      const d = new Date(dateStr + 'T12:00:00')
+      if (!isNaN(d.getTime())) dates.push(d)
+    }
+    if (dates.length === 0) return null
+    const ms = dates.map(d => d.getTime())
+    const min = new Date(Math.min(...ms))
+    const max = new Date(Math.max(...ms))
+    const fmt = (d: Date) => d.toISOString().slice(0, 10)
+    return `${fmt(min)}_${fmt(max)}`
+  }
+
+  async function handleFileSelect(f: File) {
+    setFile(f)
+    setWeekKeyDetected(false)
+    try {
+      const text = await f.text()
+      const detected = extractWeekKeyFromCSV(text)
+      if (detected) {
+        setWeekKey(detected)
+        setWeekKeyDetected(true)
+      }
+    } catch {
+      // If parsing fails, user can still enter manually
+    }
+  }
 
   async function handleUpload() {
     if (!file || !weekKey) return
@@ -82,7 +117,7 @@ export function HomeClient() {
     e.preventDefault()
     setDragOver(false)
     const f = e.dataTransfer.files[0]
-    if (f) setFile(f)
+    if (f) handleFileSelect(f)
   }
 
   return (
@@ -180,7 +215,7 @@ export function HomeClient() {
               type="file"
               accept=".csv"
               className="sr-only"
-              onChange={(e) => { const f = e.target.files?.[0]; if (f) setFile(f) }}
+              onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFileSelect(f) }}
             />
           </div>
 
@@ -188,15 +223,20 @@ export function HomeClient() {
           <div className="flex flex-col gap-3 sm:w-56">
             <div>
               <label htmlFor="week-key" className="block text-xs font-medium text-gray-600 mb-1">
-                Clave de semana (YYYY-MM-DD_YYYY-MM-DD)
+                Semana{weekKeyDetected && <span className="ml-1 text-green-600 font-normal">(detectada automáticamente)</span>}
               </label>
               <input
                 id="week-key"
                 type="text"
                 value={weekKey}
-                onChange={(e) => setWeekKey(e.target.value)}
-                placeholder="2025-01-06_2025-01-12"
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#e88b0c] focus:ring-1 focus:ring-[#e88b0c]"
+                onChange={(e) => { setWeekKey(e.target.value); setWeekKeyDetected(false) }}
+                placeholder="Selecciona el CSV para detectar"
+                className={cn(
+                  'w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-1',
+                  weekKeyDetected
+                    ? 'border-green-400 focus:border-green-500 focus:ring-green-200'
+                    : 'border-gray-300 focus:border-[#e88b0c] focus:ring-[#e88b0c]'
+                )}
               />
             </div>
             <button
